@@ -291,7 +291,8 @@ def classify(t, v):
         if abs(m2 - m1) > thr and m2 > m1:
             return "insufficient_data", None
 
-    # Peak level over sliding 7-reading windows.
+    # Peak level over sliding 7-reading windows (median per window,
+    # robust to a single glitchy reading inside the window).
     peak = -1e18
     pstep = 1 if cn <= 3000 else 3
     for i in range(0, cn, pstep):
